@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Reasons I Love You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff4e9, #f5d9e8);
+    color: #74394f;
+    text-align: center;
+    padding: 30px 15px 60px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(40px, 7vw, 62px);
+    color: #a33d68;
+    margin: 35px 0 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 35px;
+    color: #89566d;
+}
+
+.music-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: #ffffffdd;
+    color: #a33d68;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.grid {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    height: 190px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 25px #a64c7020;
+}
+
+.front {
+    background: linear-gradient(145deg, #f6b7cc, #e995b4);
+    color: white;
+    border: 2px solid #ffffffaa;
+}
+
+.front .number {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.front p {
+    font-size: 14px;
+}
+
+.back {
+    background: #fffaf3;
+    color: #8b4260;
+    transform: rotateY(180deg);
+    border: 2px solid #edc5d3;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.back .emoji {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.progress {
+    margin: 25px auto;
+    font-size: 13px;
+    color: #995a75;
+}
+
+.final-message {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px 20px;
+    background: #fffaf3;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #a64c7020;
+    animation: appear 1s ease;
+}
+
+.final-message.show {
+    display: block;
+}
+
+.final-message h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #a33d68;
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+button.next {
+    display: none;
+    margin: 25px auto 0;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #b94f79;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.next.show {
+    display: block;
+}
+
+button.next:hover {
+    background: #913658;
+    transform: translateY(-3px);
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: -1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+    }
+
+    .card {
+        height: 175px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="assets/romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()" id="musicBtn">
+    🎵 Play Music
+</button>
+
+<h1>10 Reasons I Love You ❤️</h1>
+
+<p class="subtitle">
+    My Baachaa, tap every little heart to discover what's inside...
+</p>
+
+<div class="grid" id="cardGrid">
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">01 ❤️</div>
+                <p>Reason Number One</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🥹</div>
+                You make even ordinary moments feel special.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">02 💕</div>
+                <p>Your Beautiful Heart</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">❤️</div>
+                I love the care and kindness you show me.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">03 🌙</div>
+                <p>Our Late-Night Talks</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🌙</div>
+                I could talk with you for hours and still have more to say.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">04 🫶</div>
+                <p>Your Understanding</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🫶</div>
+                I love that we can listen, learn, and understand each other.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">05 💗</div>
+                <p>Your Smile</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">😊</div>
+                Your smile has a way of making my day brighter.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">06 🥰</div>
+                <p>Our Little Memories</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">📸</div>
+                From our first Snapchat conversation to all our little moments, I treasure them.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">07 💌</div>
+                <p>Your Voice</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🎧</div>
+                Hearing your voice makes our distance feel a little smaller.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">08 🌷</div>
+                <p>Our Future Dreams</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">✨</div>
+                I love dreaming about the beautiful memories we may create together.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">09 💞</div>
+                <p>You Make Me Laugh</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">😂</div>
+                Even your little ways of annoying me become memories I smile about.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">10 ♾️</div>
+                <p>Simply Because You're You</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">♾️</div>
+                I don't need a list of reasons. I love the person you are.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="progress" id="progress">
+    0 out of 10 reasons discovered ❤️
+</div>
+
+<div class="final-message" id="finalMessage">
+    <h2>And One More Thing... ❤️</h2>
+
+    <p>
+        These are just ten little reasons, but there are so many more
+        that I could never fit them all on one page.
+
+        <br><br>
+
+        Thank you for being part of my story, my Baachaa.
+        I hope your birthday brings you as much happiness as you bring
+        into my life.
+
+        <br><br>
+
+        Keep smiling, keep dreaming, and never forget how special you are. ❤️
+    </p>
+</div>
+
+<button class="next" id="nextBtn" onclick="location.href='cake.html'">
+    One More Surprise 🎙️ →
+</button>
+
+<script>
+let discovered = 0;
+
+function flipCard(card) {
+
+    if (card.classList.contains("flipped")) {
+        return;
+    }
+
+    card.classList.add("flipped");
+    discovered++;
+
+    document.getElementById("progress").innerText =
+        discovered + " out of 10 reasons discovered ❤️";
+
+    if (discovered === 10) {
+        setTimeout(() => {
+            document.getElementById("finalMessage").classList.add("show");
+            document.getElementById("nextBtn").classList.add("show");
+
+            document.getElementById("finalMessage").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 900);
+    }
+}
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+
+    if (musicPlaying) {
+        music.pause();
+        btn.innerText = "🎵 Play Music";
+        musicPlaying = false;
+    } else {
+        music.play().then(() => {
+            btn.innerText = "⏸ Pause Music";
+            musicPlaying = true;
+        }).catch(() => {
+            alert("Please add romantic-music.mp3 inside your assets folder.");
+        });
+    }
+}
+
+/* Floating hearts */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>

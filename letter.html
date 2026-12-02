@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter From My Heart ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe1ec, #fff4e9, #f8d9e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+    color: #71364e;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 7vw, 58px);
+    color: #a33d68;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 45px;
+    color: #89566d;
+}
+
+/* Envelope */
+
+.envelope-area {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    margin-bottom: 25px;
+}
+
+.envelope {
+    position: relative;
+    width: min(330px, 85vw);
+    height: 205px;
+    background: #d9799d;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 15px 35px #a64c7040;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d9799d;
+    border-radius: 8px;
+}
+
+.letter-preview {
+    position: absolute;
+    width: 88%;
+    height: 170px;
+    background: #fffaf3;
+    left: 6%;
+    bottom: 5px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    color: #a33d68;
+    transition: 1s ease;
+    z-index: 2;
+    padding: 15px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-top: 115px solid #c85f88;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #ed9bb7, #d9799d);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 4;
+}
+
+.heart-seal {
+    position: absolute;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    font-size: 35px;
+    transition: 0.4s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter-preview {
+    transform: translateY(-125px);
+    height: 190px;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+/* Letter */
+
+.letter-paper {
+    display: none;
+    background: #fffaf3;
+    padding: clamp(22px, 5vw, 45px);
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #a64c7030;
+    text-align: left;
+    margin: 20px auto;
+    animation: appear 1s ease forwards;
+}
+
+.letter-paper.show {
+    display: block;
+}
+
+.letter-paper h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    color: #a33d68;
+    margin-bottom: 20px;
+}
+
+.letter-paper p {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 15px;
+    white-space: pre-line;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px !important;
+    color: #a33d68;
+    text-align: right;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #b94f79;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #913658;
+    transform: translateY(-3px);
+}
+
+.next-button {
+    display: none;
+    margin-top: 20px;
+}
+
+.next-button.show {
+    display: inline-block;
+}
+
+.music-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: #ffffffcc;
+    color: #a33d68;
+    padding: 10px 15px;
+}
+
+.hint {
+    font-size: 13px;
+    color: #9b6680;
+    margin-top: 5px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    .envelope-flap {
+        border-left-width: 42vw;
+        border-right-width: 42vw;
+        border-top-width: 29vw;
+    }
+
+    .envelope {
+        height: 180px;
+    }
+
+    .envelope-area {
+        height: 230px;
+    }
+
+    .letter-preview {
+        height: 150px;
+    }
+
+    .letter-paper p {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="assets/romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()" id="musicBtn">
+    🎵 Play Music
+</button>
+
+<div class="container">
+
+    <h1>A Letter From My Heart 💌</h1>
+    <p class="subtitle">
+        I have written something special for you, my Baachaa...
+    </p>
+
+    <div class="envelope-area">
+        <div class="envelope" id="envelope" onclick="openLetter()">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter-preview">
+                For My Favourite Person ❤️
+            </div>
+
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+
+            <div class="heart-seal">❤️</div>
+
+        </div>
+    </div>
+
+    <p class="hint" id="hint">
+        Tap the envelope to open your surprise ✨
+    </p>
+
+    <div class="letter-paper" id="letter">
+
+        <h2>My Mera Baachaa ❤️</h2>
+
+        <p>
+Happy Birthday to the person who holds such a special place in my heart.💖
+apne ch jo hoya ho geya menu reason ni pta but i always love you eh gall kde chnage ni hoyi gi💕 pta kyu menu v eh realise ni hoya se 
+par hun samj aa geya v kyi riste hunde hi rooh nl🥹 ne kyuki menu oh sukoon kde kito ni milya jo thode nl se🥺 hun tusi ohnu paglpan khao 
+ya kuch v kyuki maybe that's called true love💗 kyuki me thonu bhulna ni chodi hun chahe ho hurt kre rona ave pr yaad rkhna choni aa hamesha🥹🫂
+thonu keha se tusi hi ho jinu me ena pyr krdi aa te ajj v me har kisa ch thonu labdi aa 🥺pta ni kyu pr thonu bhulna ta me kisa hall ch ni chodi 🥺
+kyuki oh meri life da best part se jdo tusi mera nl se gurveer 🥹❤️te ajj v oh part imagine kr k bhot khushi hundi aa🥺
+thnks meri life ch aun lyi🥹🫂 kyuki je tusi na aunde ta me kde ena khush ni hona se 🥹 ajj v tusi hi ik vja ho jo menu khush kr sakda💖
+ajj v me ta thodi hi aa🥹 jdo chahe odo aa sakde ho mera kol kde dur ni jyu me bs ik sukoon hoyu ki jida ena kita oh mera kol aa🥺
+bs rabb agge ajj v ehi ardass krdi aa v tusi hamesha khush raho te menu hamesha yaad rakho🥹🫂 kyuki tusi meri life ch ik special insaan ho te me hamesha thonu ena pyr krdi aa
+te krdi rhu 👀💖bs jdda drink na krya kro thik aa te daddy thonu bhot pyr krde aa❤️ so ohna nl jada ldyo na te apde gussa ch control rkhya kro 🥹
+ajj new year v aa ta thoda eh year bs khushi aa nl parya hoya hove bs ldia to dur reho thonu apda samj ke eh sab keh rhi aa hope tusi mnlo ge jive phela 
+meri gall mn lende se🥹 te ladia katt krya kro phela ta me smjodi se hun ta menu pta v ni tusi ki krde ho ki nhi ta hor drdi aa v tusi thik hovo ge ke na🥺
+hope tusi schi dilo khush hovo ge 🥹ajj v je koi gll aa ta kde na socho v gall kra ya nhi bina soche jad mrji gll kr leo mera nl puch di ni kuch bs sun lyu thonu te samju bs phela vgu🥹💕
+bs apda tyan rakhoo hamesha please🥺🫂 tusi chahe kisa de hojo pr mera lyi hamesha mera hi rho ge🥺 te menu ni chnga lgda jdo thode nl kuch hove 
+bs hamesha khush rho te je oh sake ta menu yaad rkhyo🥹..... thodi awaj nu bhot miss krdi aa ajj v🥺 pr ik gll ajj v same aa jina me thonu pyr kita ona koi kudi kde ni kr sakdi🥺te me krdi rhu 🫂💕 
+thoda har supna pura hove🪬 , te ha apni gl hove ja na hove i always love you mera shone🥹🫂 
+miss uh 🥺 , te ha i always proud of you te hamesha thode te yaakin rhu ki tusi apdi life ch sab best kro ge te hamesha mummy daddy nu proud feel krao ge 
+happy new year shone hope eh year thoda bhot vadia jave te tusi khush rho.....🥹🪬🫂👀💖
+Happy Birthday, my favourite person. ❤️
+        </p>
+
+        <p class="signature">
+            Forever sending you all my love ❤️
+        </p>
+
+    </div>
+
+    <button class="next-button" id="nextBtn"
+        onclick="location.href='cake.html'">
+        ❤️ →
+    </button>
+
+</div>
+
+<script>
+let opened = false;
+let musicPlaying = false;
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const hint = document.getElementById("hint");
+    const nextBtn = document.getElementById("nextBtn");
+
+    envelope.classList.add("open");
+    hint.innerText = "A little message, written with love... ❤️";
+
+    setTimeout(() => {
+        letter.classList.add("show");
+        nextBtn.classList.add("show");
+
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 1100);
+}
+
+function toggleMusic() {
+
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+
+    if (musicPlaying) {
+        music.pause();
+        btn.innerText = "🎵 Play Music";
+        musicPlaying = false;
+    } else {
+        music.play().then(() => {
+            btn.innerText = "⏸ Pause Music";
+            musicPlaying = true;
+        }).catch(() => {
+            alert("Please add your music file inside the assets folder.");
+        });
+    }
+}
+
+/* Floating hearts */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
